@@ -11,10 +11,10 @@ A curated list of papers, project pages, code, and datasets for dynamic Gaussian
 <!-- catalog-snapshot:start -->
 <div align="center">
 
-![ArXiv papers](https://img.shields.io/badge/arXiv_papers-756-0969da)
-![Direct dynamic GS](https://img.shields.io/badge/direct_dynamic_GS-705-1f883d)
-![Project pages](https://img.shields.io/badge/project_pages-357-8250df)
-![Code repositories](https://img.shields.io/badge/code_repositories-228-bf8700)
+![ArXiv papers](https://img.shields.io/badge/arXiv_papers-757-0969da)
+![Direct dynamic GS](https://img.shields.io/badge/direct_dynamic_GS-706-1f883d)
+![Project pages](https://img.shields.io/badge/project_pages-358-8250df)
+![Code repositories](https://img.shields.io/badge/code_repositories-229-bf8700)
 
 </div>
 <!-- catalog-snapshot:end -->
@@ -394,6 +394,7 @@ monocular category.
 ## Systems, compression, and streaming
 
 <!-- paper-category:start -->
+1. **[New]** [Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering](https://arxiv.org/abs/2612.30011) (2026) [[page]](https://bincver.github.io/Flash4DGS/) [[code]](https://github.com/BinCVER/Flash4DGS)
 1. [CC-4DGS: Computational Deformation and Point-Cloud Compression for Storage-Efficient Dynamic Gaussian Splatting](https://arxiv.org/abs/2609.02184) (2026) [[code]](https://github.com/KyungdaePark/CC-4DGS)
 1. [Amortized Anchor Refinement for Deployable Continuous-Time 4D Gaussian Reconstruction](https://arxiv.org/abs/2608.30218) (2026) [[code]](https://github.com/Jingong-Chen/Amortized-Anchor-Refinement)
 1. [SACHA: Semantic-Aware Compression for 3D Gaussian Head Avatars](https://arxiv.org/abs/2608.23133) (2026)
@@ -482,10 +483,11 @@ monocular category.
 1. [A Compact Dynamic 3D Gaussian Representation for Real-Time Dynamic View Synthesis](https://arxiv.org/abs/2311.12897) (2023) [[page]](https://compactdynamic3dgaussian.github.io/) [[code]](https://github.com/raven38/EfficientDynamic3DGaussian)
 
 <details>
-<summary>Detailed contributions (86 papers)</summary>
+<summary>Detailed contributions (87 papers)</summary>
 
 | Paper (arXiv) | Key contributions |
 | --- | --- |
+| **[New]** [Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering](https://arxiv.org/abs/2612.30011) (2026)<br><br>[![Project page](https://img.shields.io/badge/-0969da?logo=googleearth&logoColor=white)](https://bincver.github.io/Flash4DGS/ "Project page") [![Functional GitHub repository](https://img.shields.io/badge/-1f883d?logo=github&logoColor=white)](https://github.com/BinCVER/Flash4DGS "Functional GitHub repository")<br><sub>efficiency &middot; compression &middot; multi-view &middot; native-4dgs &middot; per-scene &middot; fast-training &middot; real-time</sub> | <ol><li>Probes candidate 4D spherical-harmonic prefix bands at zero coefficients and activates capacity only when cross-view gradient-agreed joint updates lower rendering loss on two disjoint observation sets.</li><li>Pairs padding-free Compact Prefix Storage (CPS) with factorized Householder 4D slicing that avoids Schur-complement cancellation and skips inactive appearance rows during forward shading and backpropagation.</li><li>On Neural 3D Video (7k iterations, single RTX 4090), reaches 32.34 dB PSNR (+0.86 dB over Uniform 4DSH) with 6.4% active non-DC rows, 71 MB storage (4.8x smaller), 1.4 min training, and 3387 FPS rendering (4786 FPS on MeetRoom).</li></ol> |
 | [CC-4DGS: Computational Deformation and Point-Cloud Compression for Storage-Efficient Dynamic Gaussian Splatting](https://arxiv.org/abs/2609.02184) (2026)<br><br>[![Functional GitHub repository](https://img.shields.io/badge/-1f883d?logo=github&logoColor=white)](https://github.com/KyungdaePark/CC-4DGS "Functional GitHub repository")<br><sub>efficiency &middot; compression &middot; deformable-3dgs &middot; multi-view &middot; per-scene &middot; real-time</sub><br><sub>⚠ unverified: experiments, method</sub> | <ol><li>Replaces the learnable hash tables of prior deformation-field 4DGS with a computational deformation field that hashes voxel corners through parallel universal hash functions and decodes the dense signature per level on the fly (Sections/Method.tex:42-53).</li><li>Compresses canonical Gaussian attributes with CCA: SH-AC through a geometry-conditioned autoencoder plus a 256-entry residual codebook, scalars at 12-bit quantization, mu-law companding for the dynamic indicator, Zstandard packing (Sections/Method.tex:152-173).</li><li>N3DV Deform-module storage of 1.9 MB against 68.4 MB for Swift4D and 221.1 MB for Grid4D, keeping rendering real time via vertex reuse and a cached time-invariant spatial feature (Sections/Performance_Evaluation.tex:166-172).</li></ol> |
 | [Amortized Anchor Refinement for Deployable Continuous-Time 4D Gaussian Reconstruction](https://arxiv.org/abs/2608.30218) (2026)<br><br>[![Non-functional or unverified GitHub repository](https://img.shields.io/badge/-8c959f?logo=github&logoColor=white)](https://github.com/Jingong-Chen/Amortized-Anchor-Refinement "Placeholder or documentation-only GitHub repository")<br><sub>efficiency &middot; multi-view &middot; native-4dgs &middot; per-scene &middot; compression &middot; streaming</sub><br><sub>⚠ unverified: experiments, method</sub> | <ol><li>A frozen VGGT-Omega backbone grounds K=2 Gaussians per input-view ray at its predicted depth, so per-scene optimization refines geometry instead of searching for it (sec/3method.tex:59-93).</li><li>Capacity Constrained Refinement replaces densify-and-prune with an opacity-ranked floor of N_min Gaussians, reported to lift walk from 20.48 to 24.22 dB while bounding memory (sec/3method.tex:122-142).</li><li>Persistent Homology Pruning and Compression prunes to a transmission budget under a persistence constraint and codes trajectories at 10 bits, giving 1.4-2.8 MB packages a Quest Pro decodes at 87 fps (sec/3method.tex:165-239).</li></ol> |
 | [SACHA: Semantic-Aware Compression for 3D Gaussian Head Avatars](https://arxiv.org/abs/2608.23133) (2026)<br><br><sub>efficiency &middot; compression &middot; human &middot; multi-view &middot; mesh-anchored &middot; per-scene</sub> | <ol><li>Decomposes a dynamic Gaussian head avatar into a canonical Gaussian asset coded once with its FLAME binding indices and per-frame FLAME parameters, split into static and dynamic components and CABAC-coded, that carry all motion.</li><li>Adds semantic-aware density control: a region-wise modulator, the ratio of global to region-level learned perceptual sensitivity, rescales the densification threshold and pruning ratio of each of eight FLAME mask regions within fixed bounds.</li><li>Introduces a perceptual importance score extending LightGaussian's measure with a pixel-level reference sensitivity map and a learned per-Gaussian sensitivity, used to rank primitives for removal independently inside each semantic region.</li></ol> |
